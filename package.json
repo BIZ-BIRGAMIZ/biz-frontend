@@ -1,0 +1,15 @@
+{
+  "name": "biz-platform",
+  "version": "2.0.0",
+  "description": "BIZ — O'zbekistonning universal xizmatlar, kunlik ish, bozor va ko'chmas mulk platformasi",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y vite --host 0.0.0.0 --port 5173",
+    "start": "npx -y vite --host 0.0.0.0 --port 5173",
+    "build": "npx -y vite build",
+    "preview": "npx -y vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21"
+  }
+}

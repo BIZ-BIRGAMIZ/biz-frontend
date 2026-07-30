@@ -1,0 +1,55 @@
+Loyiha uchun domen olib serverga joylash masalasi bo'yicha holat va kerakli qadamlar:
+
+---
+
+### 1. 📊 Hozirgi holat — Hamma narsa tayyormi?
+
+**Frontend (Interfeys) qismi: 95% TAYYOR**
+- Barcha sahifalar, kategoriya/sub-kategoriyalar filtri, VIP e'lonlar, xarita joylashuvi, rasmlar yuklash va tahrirlash oynalari to'liq ishlayapti.
+
+**Backend (Ma'lumotlar bazasi) qismi: TAYYORLASH KERAK**
+- Hozircha e'lonlar va ma'lumotlar brauzer xotirasida (`BIZ_LISTINGS` statik massivida) turibdi. 
+- Serverda loyiha doimiy va real ishlashi uchun e'lonlar, rasmlar va foydalanuvchilar ma'lumotlarini **PostgreSQL** yoki **MongoDB** bazasiga saqlaydigan kichik **Node.js (Express)** yoki **Python (FastAPI)** backend yozishimiz kerak.
+
+---
+
+### 2. 🔌 Ulanishi kerak bo'lgan asosiy API'lar va Xizmatlar
+
+Real domen va serverda to'liq ishlashi uchun quyidagi O'zbekiston va xalqaro API xizmatlarini ulash tavsiya etiladi:
+
+#### 🟢 A. Autentifikatsiya va SMS API (Foydalanuvchini ro'yxatdan o'tkazish uchun)
+1. **Eskiz.uz SMS API** *(yoki PlayMobile)* — Telefon raqamga SMS kod yuborib kiritish va tasdiqlash uchun.
+2. **Telegram Bot / WebApp Auth API** — SMS o'rniga tekinga va 1 soniyada Telegram orqali avtorizatsiya qilish uchun.
+
+#### 💳 B. To'lov Tizimlari API (VIP e'lon berish va xizmatlar uchun)
+1. **Click Merchant API** — Click tugmasi orqali to'lovlarni qabul qilish.
+2. **Payme Business API** — Payme ilovasi orqali e'lonlarni TOP ga chiqarish to'lovlari.
+3. **Uzum Bank / Uzum Pay API** — Uzum ilovasi orqali to'lovlar.
+
+#### 📍 C. Xarita va Geolokatsiya API
+1. **OpenStreetMap / Leaflet** *(Hozir ulangan — 100% BEPUL)* — Koordinatalarni tanlash va xaritada ko'rsatish uchun tayyor.
+2. **Yandex Maps / Nominatim API** — Tanlangan koordinatadan shahar/tuman va ko'cha nomini avtomatik matn ko'rinishida aniqlab berish (Reverse Geocoding) uchun.
+
+#### 🖼 D. Rasmlar va Media Saqlash (CDN/Storage)
+1. **VPS Local File System (Nginx `uploads/`)** — Rasmlarni to'g'ridan-to mehmondor serverning o'zida saqlash (Eng oson va bepul).
+2. **Cloudinary API** yoki **S3 Object Storage** — Rasmlarni hajmini kichraytirib, tez yuklanadigan bulutli xotirada saqlash.
+
+---
+
+### 🚀 3. Serverga joylash ketma-ketligi (Deployment Steps)
+
+1. **Domen sotib olish:**
+   - `.uz` domen uchun: `cpanel.uz`, `reg.uz`, `citis.uz` kabi provayderlardan domen olasiz.
+2. **VPS Server tanlash:**
+   - O'zbekistondagi serverlar (Eskiz VPS, Billur) yoki Xalqaro (Hetzner, DigitalOcean) Ubuntu 22.04 / 24.04 VPS server.
+3. **Server sozlash:**
+   - **Nginx** web-server o'rnatish.
+   - **SSL Sertifikat** (HTTPS xavfsiz ulanishi) uchun bepul `Certbot (Let's Encrypt)` o'rnatish.
+   - Domen DNS sozlamalaridan server IP manziliga **A record** ulab qo'yish.
+
+---
+
+### ❓ Keyingi qadam uchun taklif:
+Loyiha serverga chiqishidan oldin:
+- Kichik **Node.js (Express + PostgreSQL)** backendini yarataylikmi (e'lonlarni bazaga saqlash va API endpointlar ochish uchun)?
+- Yoki server/domen olingach, uni sozlash jarayonini boshlaylikmi?

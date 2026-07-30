@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIZ - Har Kungi Xizmatlar, Ish, Bozor va Ko'chmas Mulk Platformasi</title>
+    <meta name="description" content="BIZ Platformasi - Qishloq va shahar aholisini birlashtiruvchi universal e'lonlar, xizmatlar, kunlik ish va bozor ekotizimi.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Leaflet OpenStreetMap Interactive Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+  <link rel="stylesheet" crossorigin href="/assets/index-CaYq_C95.css">
+</head>
+<body class="light-theme">
+
+    <!-- TOP PREMIUM NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            
+            <!-- 1. LEFT: LOGO BRAND -->
+            <a href="#" class="logo-brand">
+                <div class="logo-icon-wrap">
+                    <span class="biz-symbol">B</span>
+                </div>
+                <div class="logo-text-group">
+                    <span class="brand-title">BIZ</span>
+                    <span class="brand-sub">HAMMA BILAN BIRGA</span>
+                </div>
+            </a>
+
+            <!-- 2. CENTER: NAV MENU LINKS -->
+            <nav class="nav-menu">
+                <a href="#search" class="nav-link-item" onclick="toggleSearchDrawer()">
+                    <i data-lucide="search"></i> <span>Qidiruv</span>
+                </a>
+                <a href="#biz-video" class="nav-link-item" onclick="openUtvReelsModal()">
+                    <i data-lucide="play-circle"></i> <span>BIZ Video</span>
+                </a>
+                <a href="#chat" class="nav-link-item" onclick="openChatModal()">
+                    <i data-lucide="message-square"></i> <span>Chat</span>
+                </a>
+                <a href="#saved" class="nav-link-item" onclick="openLikedModal()">
+                    <i data-lucide="heart"></i> <span>Saqlanganlar</span>
+                    <span id="likedCount" class="badge-count">0</span>
+                </a>
+                <a href="#payment-sec" class="nav-link-item nav-tariff-badge" onclick="openPaymentModal()">
+                    <i data-lucide="credit-card"></i> <span>To'lov & Tarif</span>
+                </a>
+            </nav>
+
+            <!-- 3. RIGHT: CONTROLS + CTA + PROFILE -->
+            <div class="nav-right-group">
+                <!-- CONTROLS: LANG, CURRENCY, THEME -->
+                <div class="nav-controls">
+                    <div class="select-dropdown">
+                        <select id="langSelect" onchange="handleLangChange(this.value)">
+                            <option value="uz">Uz</option>
+                            <option value="ru">Ru</option>
+                            <option value="en">En</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="drop-arrow"></i>
+                    </div>
+
+                    <div class="select-dropdown">
+                        <select id="currSelect" onchange="handleCurrencyChange(this.value)">
+                            <option value="UZS">so'm</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="RUB">RUB</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="drop-arrow"></i>
+                    </div>
+
+                    <button class="theme-btn" onclick="toggleTheme()" title="Mavzu">
+                        <i data-lucide="moon" id="themeIcon"></i>
+                    </button>
+                </div>
+
+                <!-- MAIN CTA BUTTON -->
+                <button class="btn-add-cta" onclick="openCreateModal()">
+                    <i data-lucide="plus-circle"></i> <span>+ E'lon Joylash</span>
+                </button>
+
+                <!-- USER PROFILE BADGE -->
+                <div class="user-profile-badge" onclick="openProfileModal()">
+                    <div class="user-avatar-circle">M</div>
+                    <div class="user-details">
+                        <span class="user-fullname">Mamarajabov D.</span>
+                        <span class="user-phone-num">+998 88 979 98 89</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- BIZ HERO BANNER -->
+    <section class="hero-banner">
+        <div class="hero-bg-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-text-content">
+                <div class="hero-badge-tag"><i data-lucide="sparkles"></i> BIZ UNIVERSAL PLATFORMASI</div>
+                <h1 class="hero-headline">Bizning maqsad — hammamizni birlashtirish!</h1>
+                <p class="hero-subline">Qishloq va shahar: Uylar, Xizmat ko'rsatish, Kunlik ishchilar, Bozor sotuvi, Texnika va Chorvachilik bo'yicha eng universal platforma.</p>
+                
+                <div class="hero-action-buttons">
+                    <button class="btn-hero btn-qidiruv" onclick="toggleSearchDrawer()">
+                        <i data-lucide="search"></i> E'lon va Xizmat Izlash
+                    </button>
+                    <button class="btn-hero btn-xarita" onclick="toggleMapModal()">
+                        <i data-lucide="map-pin"></i> Jonli Xarita
+                    </button>
+                </div>
+            </div>
+
+            <!-- SOCIAL CONNECT SIDEBAR -->
+            <div class="hero-social-sidebar">
+                <a href="https://t.me/mamarajabov_dilmurod" target="_blank" class="social-icon-btn telegram" title="Telegram Bot"><i data-lucide="send"></i></a>
+                <a href="tel:+998889799889" class="social-icon-btn phone" title="Qo'ng'iroq"><i data-lucide="phone"></i></a>
+                <a href="mailto:mamarajabovdddd@gmail.com" class="social-icon-btn email" title="Email"><i data-lucide="mail"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES GRID -->
+    <section class="category-section">
+        <div class="container">
+            <div class="category-grid">
+                <div class="category-card" onclick="filterByCategory('Xizmatlar')">
+                    <div class="category-icon-bg cat-icon-emerald">
+                        <i data-lucide="wrench"></i>
+                    </div>
+                    <span class="category-title">Xizmat Ko'rsatish & Usta</span>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('Kunlik Ish')">
+                    <div class="category-icon-bg cat-icon-indigo">
+                        <i data-lucide="briefcase"></i>
+                    </div>
+                    <span class="category-title">Kunlik Ish & Ishchilar</span>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('Ko\'chmas Mulk')">
+                    <div class="category-icon-bg cat-icon-amber">
+                        <i data-lucide="building-2"></i>
+                    </div>
+                    <span class="category-title">Uy & Ko'chmas Mulk</span>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('Bozor Sotuv')">
+                    <div class="category-icon-bg cat-icon-cyan">
+                        <i data-lucide="store"></i>
+                    </div>
+                    <span class="category-title">Bozor & Mahsulotlar</span>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('Qishloq Texnikasi')">
+                    <div class="category-icon-bg cat-icon-teal">
+                        <i data-lucide="tractor"></i>
+                    </div>
+                    <span class="category-title">Qishloq Texnikasi & Traktor</span>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('Chorvachilik')">
+                    <div class="category-icon-bg cat-icon-rose">
+                        <i data-lucide="sprout"></i>
+                    </div>
+                    <span class="category-title">Chorva & Yem-Xashak</span>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('Yuk Tashish')">
+                    <div class="category-icon-bg cat-icon-orange">
+                        <i data-lucide="truck"></i>
+                    </div>
+                    <span class="category-title">Yuk Tashish & Kirakashlik</span>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('Maishiy Texnika')">
+                    <div class="category-icon-bg cat-icon-purple">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <span class="category-title">Texnika & Uskunalar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH FILTER DRAWER -->
+    <div class="search-drawer" id="searchDrawer">
+        <div class="container">
+            <div class="drawer-card">
+                <div class="drawer-header">
+                    <h3><i data-lucide="search"></i> BIZ Aqlli Qidiruv Engine</h3>
+                    <button class="drawer-close" onclick="toggleSearchDrawer()"><i data-lucide="x"></i></button>
+                </div>
+                <div class="filter-grid">
+                    <div class="filter-item search-item">
+                        <label>Qidiruv so'zi</label>
+                        <input type="text" id="searchInput" placeholder="Usta, traktor, uy, kunlik ish yoki mahsulot..." oninput="applyFilters()">
+                    </div>
+                    <div class="filter-item">
+                        <label>Kategoriya</label>
+                        <select id="categoryFilter" onchange="applyFilters()">
+                            <option value="all">Barcha Bo'limlar</option>
+                            <option value="Xizmatlar">Xizmat Ko'rsatish & Usta</option>
+                            <option value="Kunlik Ish">Kunlik Ish & Ishchilar</option>
+                            <option value="Ko'chmas Mulk">Uy & Ko'chmas Mulk</option>
+                            <option value="Bozor Sotuv">Bozor & Mahsulotlar</option>
+                            <option value="Qishloq Texnikasi">Qishloq Texnikasi & Traktor</option>
+                            <option value="Chorvachilik">Chorva & Yem-Xashak</option>
+                            <option value="Yuk Tashish">Yuk Tashish & Kirakashlik</option>
+                            <option value="Texnika">Texnika & Uskunalar</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>Tuman / Hudud</label>
+                        <select id="districtFilter" onchange="applyFilters()">
+                            <option value="all">Barcha Hududlar (O'zbekiston)</option>
+                            <option value="Yunusobod">Yunusobod (Toshkent)</option>
+                            <option value="Chilonzor">Chilonzor (Toshkent)</option>
+                            <option value="Samarqand shahri">Samarqand shahri</option>
+                            <option value="Marg'ilon shahri">Marg'ilon shahri (Farg'ona)</option>
+                            <option value="Asaka tumani">Asaka tumani (Andijon)</option>
+                            <option value="Chust tumani">Chust tumani (Namangan)</option>
+                            <option value="G'ijduvon tumani">G'ijduvon (Buxoro)</option>
+                            <option value="Urganch shahri">Urganch (Xorazm)</option>
+                            <option value="Qarshi shahri">Qarshi (Qashqadaryo)</option>
+                            <option value="Qibray">Qibray tumani</option>
+                            <option value="Zangiota">Zangiota tumani</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>Maksimal narx ($ USD / so'm)</label>
+                        <input type="number" id="maxPriceFilter" placeholder="Masalan: 50000" oninput="applyFilters()">
+                    </div>
+                    <div class="filter-item">
+                        <label>Saralash</label>
+                        <select id="sortSelect" onchange="applyFilters()">
+                            <option value="newest">Eng yangilari</option>
+                            <option value="price-asc">Arzonroqlari avval</option>
+                            <option value="price-desc">Qimmatroqlari avval</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        <!-- TOP & VIP LISTINGS -->
+        <section class="section top-section" id="top-listings-sec">
+            <div class="container">
+                <div class="section-title-bar">
+                    <h2 class="sec-headline"><i data-lucide="crown" style="color: var(--primary-gold);"></i> BIZ VIP Xizmatlar & E'lonlar</h2>
+                    <div class="sec-actions">
+                        <button class="btn-view-all" onclick="filterByTop()">Barchasini ko'rish <i data-lucide="arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="top-cards-grid" id="topListingsGrid">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- BIZ VIDEO SHOWCASES -->
+        <section class="section utv-section" id="biz-video">
+            <div class="container">
+                <div class="section-title-bar">
+                    <div>
+                        <h2 class="sec-headline">BIZ VIDEO SHORTS <span class="utv-badge">BIZ TV</span></h2>
+                        <p style="font-size: 13px; color: var(--text-muted);">Usta xizmatlari, sotuv va uylarning jonli video ko'rinishi</p>
+                    </div>
+                    <button class="btn-view-all" onclick="openUtvReelsModal()">Videolarni ko'rish</button>
+                </div>
+
+                <div class="utv-video-grid" id="utvVideoGrid">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- ALL LISTINGS SECTION -->
+        <section class="section all-listings-section" id="all-listings-sec">
+            <div class="container">
+                <div class="section-title-bar">
+                    <h2 class="sec-headline" id="allListingsHeading">Barcha BIZ E'lon va Xizmatlar (<span id="totalListingsCount">0</span> ta)</h2>
+                </div>
+
+                <!-- DYNAMIC SUB-CATEGORY PILLS -->
+                <div class="subcategory-pills-bar" id="subCategoryPillsBar" style="display: none; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
+                    <!-- Injected dynamically when category is selected -->
+                </div>
+
+                <div class="listings-grid" id="allListingsGrid">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="about">
+        <div class="container footer-container">
+            <div class="footer-col brand-col">
+                <div class="logo-brand text-white">
+                    <div class="logo-icon-wrap">
+                        <span class="biz-symbol">B</span>
+                    </div>
+                    <span class="brand-title">BIZ Platformasi</span>
+                </div>
+                <p class="footer-desc">Bizning maqsad — hammamizni birlashtirish! Qishloq va shahar aholisiga xizmat ko'rsatish, ish o'rinlari va bozor ekotizimi.</p>
+                <div class="author-credits">
+                    <p><strong>Aloqa:</strong> <a href="tel:+998889799889">+998 88 979 98 89</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:mamarajabovdddd@gmail.com">mamarajabovdddd@gmail.com</a></p>
+                    <p class="developed-by-tag">Developed by <strong>Mamarajabov Dilmurod</strong></p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>BIZ Bo'limlar</h4>
+                <ul>
+                    <li><a href="#" onclick="filterByCategory('Xizmatlar')">Xizmat Ko'rsatish</a></li>
+                    <li><a href="#" onclick="filterByCategory('Kunlik Ish')">Kunlik Ishchilar</a></li>
+                    <li><a href="#" onclick="filterByCategory('Ko\'chmas Mulk')">Uy & Ko'chmas Mulk</a></li>
+                    <li><a href="#" onclick="filterByCategory('Bozor Sotuv')">Bozor & Mahsulotlar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Hududlar</h4>
+                <ul>
+                    <li><a href="#" onclick="filterByDistrict('Yunusobod')">Yunusobod tumani</a></li>
+                    <li><a href="#" onclick="filterByDistrict('Chilonzor')">Chilonzor tumani</a></li>
+                    <li><a href="#" onclick="filterByDistrict('Sergeli')">Sergeli tumani</a></li>
+                    <li><a href="#" onclick="filterByDistrict('Qibray')">Qibray tumani</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Bog'lanish</h4>
+                <p><i data-lucide="phone"></i> +998 88 979 98 89</p>
+                <p><i data-lucide="mail"></i> mamarajabovdddd@gmail.com</p>
+                <p><i data-lucide="user-check"></i> Developed by Mamarajabov Dilmurod</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 BIZ Platformasi | Barcha huquqlar himoyalangan. Developed by Mamarajabov Dilmurod</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal" id="detailModal">
+        <div class="modal-backdrop" onclick="closeModal('detailModal')"></div>
+        <div class="modal-card modal-lg">
+            <button class="modal-close" onclick="closeModal('detailModal')"><i data-lucide="x"></i></button>
+            <div class="modal-body" id="detailModalContent"></div>
+        </div>
+    </div>
+
+    <div class="modal modal-fullscreen" id="utvReelsModal">
+        <div class="modal-backdrop" onclick="closeModal('utvReelsModal')"></div>
+        <div class="reels-player-wrapper">
+            <button class="reels-close-btn" onclick="closeModal('utvReelsModal')"><i data-lucide="x"></i></button>
+            <div class="reels-player-card" id="reelsPlayerCard"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-backdrop" onclick="closeModal('paymentModal')"></div>
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('paymentModal')"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h3><i data-lucide="credit-card"></i> BIZ To'lov Tizimi</h3>
+                <p style="font-size: 13px; color: var(--text-muted);">E'lon yoki xizmatni VIP qilish uchun to'lov usulini tanlang</p>
+            </div>
+            <div class="payment-modal-body">
+                <div class="payment-methods-grid">
+                    <button class="pay-method-btn click" onclick="processPayment('Click')">
+                        <strong>CLICK</strong>
+                        <span>Uzcard / Humo</span>
+                    </button>
+                    <button class="pay-method-btn payme" onclick="processPayment('Payme')">
+                        <strong>Payme</strong>
+                        <span>Instant Checkout</span>
+                    </button>
+                    <button class="pay-method-btn uzum" onclick="processPayment('Uzum Bank')">
+                        <strong>Uzum Bank</strong>
+                        <span>0% Komissiya</span>
+                    </button>
+                </div>
+                <div class="payment-status-info" id="paymentStatusInfo" style="margin-top: 16px; text-align: center; font-weight: 700; font-size: 14px; color: var(--primary-green);"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="createModal">
+        <div class="modal-backdrop" onclick="closeModal('createModal')"></div>
+        <div class="modal-card modal-lg">
+            <button class="modal-close" onclick="closeModal('createModal')"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h3><i data-lucide="plus-circle"></i> BIZ Platformasida E'lon / Xizmat Joylash</h3>
+                <p style="font-size: 13px; color: var(--text-muted);">Xizmat, kunlik ish yoki mahsulotingiz haqida batafsil ma'lumot kiriting</p>
+            </div>
+            <form id="createForm" onsubmit="handleCreateListing(event)" style="max-height: 75vh; overflow-y: auto; padding-right: 6px;">
+                <div class="form-group">
+                    <label>Sarlavha yoki Xizmat nomi *</label>
+                    <input type="text" id="newTitle" required placeholder="Masalan: Malakali Elektrik usta xizmati yoki Traktor yer haydash">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kategoriya *</label>
+                        <select id="newCategory" required>
+                            <option value="Xizmatlar">Xizmat Ko'rsatish & Usta</option>
+                            <option value="Kunlik Ish">Kunlik Ish & Ishchilar</option>
+                            <option value="Ko'chmas Mulk">Uy & Ko'chmas Mulk</option>
+                            <option value="Bozor Sotuv">Bozor & Mahsulotlar</option>
+                            <option value="Qishloq Texnikasi">Qishloq Texnikasi & Traktor</option>
+                            <option value="Chorvachilik">Chorva & Yem-Xashak</option>
+                            <option value="Yuk Tashish">Yuk Tashish & Kirakashlik</option>
+                            <option value="Maishiy Texnika">Texnika & Uskunalar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tuman / Hudud *</label>
+                        <select id="newDistrict" required>
+                            <option value="Yunusobod">Yunusobod tumani</option>
+                            <option value="Chilonzor">Chilonzor tumani</option>
+                            <option value="Mirzo Ulug'bek">Mirzo Ulug'bek tumani</option>
+                            <option value="Sergeli">Sergeli tumani</option>
+                            <option value="Qibray">Qibray tumani</option>
+                            <option value="Zangiota">Zangiota tumani</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Narx yoki Xizmat haqi ($ USD yoki so'm) *</label>
+                        <input type="number" id="newPrice" required placeholder="Masalan: 25">
+                    </div>
+                    <div class="form-group">
+                        <label>Telefon raqam *</label>
+                        <input type="text" id="newPhone" required value="+998 88 979 98 89">
+                    </div>
+                </div>
+
+                <!-- DETAILED DESCRIPTION TEXT -->
+                <div class="form-group">
+                    <label>Batafsil tavsif va xizmat shartlari *</label>
+                    <textarea id="newDescription" rows="4" required placeholder="Xizmat ko'rsatish tajribangiz, kafolatlar, mahsulot xususiyatlari va ish vaqti haqida batafsil matn yozing..."></textarea>
+                </div>
+
+                <!-- MULTIPLE IMAGES UPLOAD SECTION -->
+                <div class="form-group">
+                    <label><i data-lucide="image"></i> Rasmlar Yuklash (Galereya)</label>
+                    <div class="upload-drop-zone" onclick="document.getElementById('newImageFiles').click()">
+                        <i data-lucide="upload-cloud" style="width: 32px; height: 32px; color: var(--primary-emerald);"></i>
+                        <p style="font-size: 13px; font-weight: 700; margin-top: 6px;">Rasmlarni tanlash uchun bosing yoki shu yerga tashlang</p>
+                        <span style="font-size: 11px; color: var(--text-muted);">PNG, JPG, WEBP (Bir nechta rasm tanlash mumkin)</span>
+                        <input type="file" id="newImageFiles" multiple accept="image/*" style="display: none;" onchange="handleImagePreview(event)">
+                    </div>
+                    <div id="imagePreviewGrid" class="image-preview-grid" style="margin-top: 10px;"></div>
+                    <div style="margin-top: 8px;">
+                        <input type="text" id="newImageUrl" placeholder="Yoki Rasm internet havola URL'ini kiriting (https://...)">
+                    </div>
+                </div>
+
+                <!-- LOCATION PICKER SECTION -->
+                <div class="form-group">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                        <label><i data-lucide="map-pin"></i> Aniq Xarita Koordinatasi (Ixtiyoriy)</label>
+                        <button type="button" class="btn-geo" onclick="detectUserLocation()">
+                            <i data-lucide="crosshair"></i> Hozirgi GPS joylashuvimni aniqlash
+                        </button>
+                    </div>
+                    <div id="locationStatus" class="location-status-badge">
+                        📍 Joylashuv: <span id="locationCoordsText">Toshkent (Standart bo'yicha)</span>
+                    </div>
+                    <div id="createModalMap" style="height: 180px; border-radius: 12px; margin-top: 8px; border: 1px solid var(--border-color);"></div>
+                    <span style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">* Xaritadan belgilash majburiy emas, belgilamasangiz tumaningizning markaziy koordinatasi ko'rsatiladi.</span>
+                </div>
+
+                <button type="submit" class="btn-submit" style="margin-top: 16px; font-size: 16px; padding: 14px;">
+                    <i data-lucide="check-circle"></i> E'lonni Chop Etish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="mapModal">
+        <div class="modal-backdrop" onclick="closeModal('mapModal')"></div>
+        <div class="modal-card modal-lg" style="max-width: 980px;">
+            <button class="modal-close" onclick="closeModal('mapModal')"><i data-lucide="x"></i></button>
+            <div class="modal-header" style="margin-bottom: 12px;">
+                <h3><i data-lucide="map-pin"></i> BIZ Interaktiv Xaritasi (Atrofdagi Xizmatlar va E'lonlar)</h3>
+                <p style="font-size: 13px; color: var(--text-muted);">Xaritaning ixtiyoriy nuqtasidan xizmat, kunlik ishchi yoki mahsulotlarni ko'ring</p>
+            </div>
+            
+            <!-- MAP LOCATION SEARCH BAR -->
+            <div class="map-search-bar" style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+                <button class="btn-geo" onclick="searchNearUserGPS()" style="padding: 10px 16px; font-size: 13px;">
+                    <i data-lucide="crosshair"></i> Hozirgi joylashuvim atrofidan izlash
+                </button>
+
+                <select id="mapDistrictSelect" onchange="searchMapByDistrict(this.value)" style="padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-dark); font-weight: 700;">
+                    <option value="all">📍 Barcha Tumanlardan ko'rish</option>
+                    <option value="Yunusobod">Yunusobod tumani</option>
+                    <option value="Chilonzor">Chilonzor tumani</option>
+                    <option value="Mirzo Ulug'bek">Mirzo Ulug'bek tumani</option>
+                    <option value="Sergeli">Sergeli tumani</option>
+                    <option value="Qibray">Qibray tumani</option>
+                    <option value="Zangiota">Zangiota tumani</option>
+                </select>
+
+                <input type="text" id="mapSearchInput" oninput="searchMapByKeyword(this.value)" placeholder="Xaritalardan nom yoki xizmat bo'yicha izlash..." style="flex-grow: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-dark);">
+            </div>
+
+            <!-- MAP CATEGORY FILTER BUTTONS -->
+            <div class="map-filter-tags">
+                <button class="map-tag-btn active" onclick="filterMapCategory('all', this)">🌐 Barcha E'lonlar</button>
+                <button class="map-tag-btn" onclick="filterMapCategory('Xizmatlar', this)">🛠️ Xizmat & Usta</button>
+                <button class="map-tag-btn" onclick="filterMapCategory('Kunlik Ish', this)">👷 Kunlik Ish</button>
+                <button class="map-tag-btn" onclick="filterMapCategory('Qishloq Texnikasi', this)">🚜 Texnika & Traktor</button>
+                <button class="map-tag-btn" onclick="filterMapCategory('Ko\'chmas Mulk', this)">🏠 Mulk & Uy</button>
+                <button class="map-tag-btn" onclick="filterMapCategory('Bozor Sotuv', this)">🍎 Bozor & Mahsulot</button>
+            </div>
+
+            <!-- MAP SPLIT VIEW -->
+            <div class="map-split-container">
+                <div id="leafletMap" style="height: 460px; border-radius: 12px; border: 1px solid var(--border-color);"></div>
+                <div id="mapSidebarList" class="map-sidebar-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="chatModal">
+        <div class="modal-backdrop" onclick="closeModal('chatModal')"></div>
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('chatModal')"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h3><i data-lucide="message-square"></i> BIZ Online Chat</h3>
+                <p style="font-size: 13px; color: var(--text-muted);">Mamarajabov Dilmurod va ustalar bilan bog'lanish</p>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-msg system">
+                        <span>Xush kelibsiz! BIZ Platformasi orqali bevosita bog'lanishingiz mumkin. Murojaat uchun: +998 88 979 98 89</span>
+                    </div>
+                </div>
+                <form class="chat-input-row" onsubmit="handleSendChatMessage(event)">
+                    <input type="text" id="chatInputText" placeholder="Xabaringizni yozing..." required>
+                    <button type="submit" class="btn-submit" style="width: auto; padding: 10px 16px;"><i data-lucide="send"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="likedModal">
+        <div class="modal-backdrop" onclick="closeModal('likedModal')"></div>
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('likedModal')"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h3><i data-lucide="heart"></i> Saqlangan E'lonlar</h3>
+            </div>
+            <div id="likedModalContent"></div>
+        </div>
+    </div>
+
+    <!-- USER PROFILE MODAL & DASHBOARD -->
+    <div class="modal" id="profileModal">
+        <div class="modal-backdrop" onclick="closeModal('profileModal')"></div>
+        <div class="modal-card modal-lg">
+            <button class="modal-close" onclick="closeModal('profileModal')"><i data-lucide="x"></i></button>
+            
+            <div class="profile-header-banner">
+                <div class="profile-avatar-large">M</div>
+                <div class="profile-header-info">
+                    <h2>Mamarajabov Dilmurod <span class="badge-verified">Admin ✅</span></h2>
+                    <p class="profile-contact-line">📞 +998 88 979 98 89 | ✉️ mamarajabovdddd@gmail.com</p>
+                    <span class="profile-role-tag">BIZ Platformasi Asoschisi & Dasturchi</span>
+                </div>
+            </div>
+
+            <!-- PROFILE STATS GRID -->
+            <div class="profile-stats-grid">
+                <div class="stat-card">
+                    <span class="stat-num" id="profileActiveCount">8</span>
+                    <span class="stat-label">Faol E'lonlar</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num">1,420</span>
+                    <span class="stat-label">Jami Ko'rishlar</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num">86</span>
+                    <span class="stat-label">Mijozlar Murojaati</span>
+                </div>
+            </div>
+
+            <!-- PROFILE TABS NAVIGATION -->
+            <div class="profile-tabs-bar">
+                <button class="profile-tab-btn active" onclick="switchProfileTab('myListings', this)">📌 Mening E'lonlarim</button>
+                <button class="profile-tab-btn" onclick="switchProfileTab('settings', this)">⚙️ Hisob Sozlamalari</button>
+                <button class="profile-tab-btn" onclick="switchProfileTab('security', this)">🔒 Xavfsizlik & Parol</button>
+            </div>
+
+            <!-- TAB 1: MY LISTINGS -->
+            <div id="tabMyListings" class="profile-tab-content active">
+                <div id="myListingsContainer" class="my-listings-list">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+
+            <!-- TAB 2: SETTINGS -->
+            <div id="tabSettings" class="profile-tab-content">
+                <form onsubmit="handleSaveProfileSettings(event)" class="profile-settings-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ism va Familiya</label>
+                            <input type="text" id="profFullName" value="Mamarajabov Dilmurod" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon raqami</label>
+                            <input type="text" id="profPhone" value="+998 88 979 98 89" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Manzili</label>
+                        <input type="email" id="profEmail" value="mamarajabovdddd@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Asosiy Hudud (Viloyat / Tuman)</label>
+                        <input type="text" id="profRegion" value="Toshkent shahri, Yunusobod tumani">
+                    </div>
+                    <button type="submit" class="btn-submit" style="margin-top: 12px;">Sozlamalarni Saqlash</button>
+                </form>
+            </div>
+
+            <!-- TAB 3: SECURITY -->
+            <div id="tabSecurity" class="profile-tab-content">
+                <form onsubmit="handleUpdatePassword(event)" class="profile-settings-form">
+                    <div class="form-group">
+                        <label>Joriy Parol</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Yangi Parol</label>
+                        <input type="password" placeholder="Yangi parol kiriting" required>
+                    </div>
+                    <button type="submit" class="btn-submit gold" style="margin-top: 12px;">Parolni Yangilash</button>
+                </form>
+            </div>
+
+            <div class="profile-footer-actions">
+                <button type="button" class="btn-logout" onclick="handleLogout()">
+                    <i data-lucide="log-out"></i> Tizimdan Chiqish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT LISTING MODAL -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeModal('editModal')"><i data-lucide="x"></i></button>
+            <h2 class="modal-title">E'lonni Tahrirlash</h2>
+            
+            <form id="editForm" onsubmit="handleSaveEditedListing(event)" class="create-form">
+                <input type="hidden" id="editListingId">
+
+                <div class="form-group">
+                    <label>E'lon yoki Xizmat Sarlavhasi</label>
+                    <input type="text" id="editTitle" required title="E'lon Sarlavhasi">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kategoriya</label>
+                        <select id="editCategory" required title="Kategoriya">
+                            <option value="Xizmatlar">Xizmat Ko'rsatish & Usta</option>
+                            <option value="Kunlik Ish">Kunlik Ish & Ishchilar</option>
+                            <option value="Ko'chmas Mulk">Uy & Ko'chmas Mulk</option>
+                            <option value="Bozor Sotuv">Bozor & Mahsulotlar</option>
+                            <option value="Qishloq Texnikasi">Qishloq Texnikasi & Traktor</option>
+                            <option value="Chorvachilik">Chorva & Yem-Xashak</option>
+                            <option value="Yuk Tashish">Yuk Tashish & Kirakashlik</option>
+                            <option value="Texnika">Texnika & Uskunalar</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tuman / Hudud</label>
+                        <select id="editDistrict" required title="Tuman">
+                            <option value="Yunusobod">Yunusobod (Toshkent)</option>
+                            <option value="Chilonzor">Chilonzor (Toshkent)</option>
+                            <option value="Samarqand shahri">Samarqand shahri</option>
+                            <option value="Marg'ilon shahri">Marg'ilon shahri (Farg'ona)</option>
+                            <option value="Asaka tumani">Asaka tumani (Andijon)</option>
+                            <option value="Chust tumani">Chust tumani (Namangan)</option>
+                            <option value="G'ijduvon tumani">G'ijduvon (Buxoro)</option>
+                            <option value="Urganch shahri">Urganch (Xorazm)</option>
+                            <option value="Qarshi shahri">Qarshi (Qashqadaryo)</option>
+                            <option value="Qibray">Qibray tumani</option>
+                            <option value="Zangiota">Zangiota tumani</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Narxi ($ USD)</label>
+                        <input type="number" id="editPrice" step="0.01" required title="Narxi">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Telefon raqamingiz</label>
+                        <input type="text" id="editPhone" required title="Telefon raqami">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Asosiy Rasm URL</label>
+                    <input type="url" id="editImageUrl" placeholder="https://..." title="Rasm URL">
+                </div>
+
+                <div class="form-group">
+                    <label>Batafsil Tavsif</label>
+                    <textarea id="editDescription" rows="4" required title="Batafsil Tavsif"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">O'zgarishlarni Saqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
