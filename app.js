@@ -807,13 +807,41 @@ function toggleMapModal() {
     openModal('mapModal');
     setTimeout(() => {
         if (!leafletMapInstance && window.L) {
-            leafletMapInstance = L.map('leafletMap').setView([41.2995, 69.2401], 10);
+            // Default manzil
+            let startPos = [41.2995, 69.2401]; 
+            leafletMapInstance = L.map('leafletMap').setView(startPos, 10);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; OpenStreetMap contributors | BIZ Platform'
             }).addTo(leafletMapInstance);
 
             currentMapMarkersLayer = L.layerGroup().addTo(leafletMapInstance);
             renderMapMarkersAndSidebar('all');
+
+            // Foydalanuvchi turgan joyni aniqlash va xaritani shurga surish (Geolocation)
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+                    
+                    // Xaritani mijoz manziliga olib borish (Zoom: 13 kattaligida)
+                    leafletMapInstance.setView([userLat, userLng], 13);
+                    
+                    // Siz shu yerdasiz maxsus markeri
+                    const userMarker = L.circleMarker([userLat, userLng], {
+                        radius: 8,
+                        fillColor: "#0a84ff",
+                        color: "#fff",
+                        weight: 3,
+                        opacity: 1,
+                        fillOpacity: 0.9
+                    }).addTo(leafletMapInstance);
+                    
+                    userMarker.bindPopup("<b>📍 Siz shu yerdasiz</b>").openPopup();
+                }, (error) => {
+                    console.warn("Geolokatsiya olishda xatolik yoki ruxsat berilmadi:", error);
+                }, { timeout: 10000 });
+            }
+
         } else if (leafletMapInstance) {
             leafletMapInstance.invalidateSize();
         }
